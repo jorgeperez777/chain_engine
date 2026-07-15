@@ -7,15 +7,15 @@ defmodule ChainEngine do
 
     length = IO.gets("Ingresa una logitud de Cadena ") |> String.trim()
 
-    with {:ok, quantity} <- validade_inputs(quantity, "Cantidad"),
-         {:ok, length} <- validade_inputs(length, "Longitud") do
+    with {:ok, quantity} <- validate_inputs(quantity, "Cantidad"),
+         {:ok, length} <- validate_inputs(length, "Longitud") do
       core_chain(quantity, length)
     else
       {:error, error} -> {:error, error}
     end
   end
 
-  defp validade_inputs(val, typeInput) do
+  defp validate_inputs(val, typeInput) do
     case Integer.parse(val) do
       {numero, ""} ->
         {:ok, numero}
